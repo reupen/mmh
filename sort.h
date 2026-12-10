@@ -60,12 +60,12 @@ private:
 std::vector<size_t> create_permutation(size_t size);
 void fill_identity_permutation(std::span<size_t> permutation);
 
-template <typename List>
-void destructive_reorder(List& items, mmh::Permutation& perm)
+template <typename List, typename Permutation_>
+void destructive_reorder(List& items, Permutation_& perm)
 {
     for (size_t i = 1; i < perm.size(); ++i) {
-        t_size current = i;
-        t_size next = perm[i];
+        size_t current = i;
+        size_t next = perm[i];
         while (next != i) {
             std::swap(items[current], items[next]);
             perm[current] = current;
